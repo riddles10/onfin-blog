@@ -1,0 +1,60 @@
+{
+ "_uploads": {
+  "fb/btc-video-en.mp4": {
+   "id": "889fce70-57af-4e5f-8bc8-e1ae6d746c43",
+   "path": "https://uploads.postiz.com/MXwE3SaVAP.mp4"
+  },
+  "tg/btc-tg-en.jpg": {
+   "id": "4fe87bce-9db6-40af-9033-8b9e6d2edd1a",
+   "path": "https://uploads.postiz.com/S06cNh1fnh.jpg"
+  },
+  "tg/btc-tg-ms.jpg": {
+   "id": "615d3197-6ba1-4f51-bf94-df9d86adaa6d",
+   "path": "https://uploads.postiz.com/rWS6xX33Pu.jpg"
+  },
+  "tg/btc-tg-ru.jpg": {
+   "id": "970b3ba0-3b31-4ada-846a-d8142917d770",
+   "path": "https://uploads.postiz.com/vbK14eKFoD.jpg"
+  },
+  "tg/btc-tg-es.jpg": {
+   "id": "ed31e721-eaac-4af7-8125-abc6a891eb88",
+   "path": "https://uploads.postiz.com/43pkelPiLn.jpg"
+  },
+  "ig/btc-story-en.jpg": {
+   "id": "275a17f1-7186-433f-88ea-561106991e48",
+   "path": "https://uploads.postiz.com/AzlwEubzDb.jpg"
+  }
+ },
+ "fb": {
+  "id": "cmx7mdbln0cm4jw07tgi15l1m",
+  "date": "2026-12-03T13:58:00.000Z"
+ },
+ "tg-kh": {
+  "id": "cmx7mdc5e0cm7jw07r5uznw97",
+  "date": "2026-12-03T13:58:00.000Z"
+ },
+ "tg-en": {
+  "id": "cmx7mdca80cm1nr08g5ycemlr",
+  "date": "2026-12-03T13:58:00.000Z"
+ },
+ "tg-ms": {
+  "id": "cmx7mdcv20cm6nr08u5uop6h8",
+  "date": "2026-12-03T13:58:00.000Z"
+ },
+ "tg-ru": {
+  "id": "cmx7mddbd0cm8nr08tcij1dz9",
+  "date": "2026-12-03T13:58:00.000Z"
+ },
+ "tg-es": {
+  "id": "cmx7mddt00cmdjw07n3phx4tc",
+  "date": "2026-12-03T13:58:00.000Z"
+ },
+ "ig-story": {
+  "id": "cmx7mdeb80cmanr086uor64o1",
+  "date": "2026-12-03T13:58:00.000Z"
+ },
+ "ig-reel": {
+  "id": "cmx7mdee80cmbnr084163r0m5",
+  "date": "2026-12-03T13:58:00.000Z"
+ }
+}
