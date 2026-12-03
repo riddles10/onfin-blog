@@ -1,0 +1,5 @@
+{"out": "../fb/btc-video-en.mp4",
+ "hook": "Bitcoin just fell below $53,000",
+ "slides": ["../evidence/btc-en-01.jpg", "../evidence/btc-en-02.jpg", "../evidence/btc-en-03.jpg", "../evidence/btc-en-04.jpg"],
+ "cover_sec": 3.5, "sec": 4.5,
+ "music": "../../../reels/_audio/quick_news_beat.mp3"}
