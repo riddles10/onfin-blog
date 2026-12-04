@@ -1,0 +1,60 @@
+{
+ "_uploads": {
+  "fb/wh-video-en.mp4": {
+   "id": "96c8a049-c8ae-4cd7-b493-21bba5de4699",
+   "path": "https://uploads.postiz.com/TBA8gLe2ez.mp4"
+  },
+  "tg/wh-tg-en.jpg": {
+   "id": "b26d0c34-ac4f-41b3-880b-703c29a2e4fd",
+   "path": "https://uploads.postiz.com/xIPojdiXv7.jpg"
+  },
+  "tg/wh-tg-ms.jpg": {
+   "id": "d929c3a7-113f-4bc7-8305-88f7ebf779df",
+   "path": "https://uploads.postiz.com/vF9P8hTJZF.jpg"
+  },
+  "tg/wh-tg-ru.jpg": {
+   "id": "fc6bd843-512e-47e3-a382-18fa87361c3b",
+   "path": "https://uploads.postiz.com/UZImAoTrEY.jpg"
+  },
+  "tg/wh-tg-es.jpg": {
+   "id": "bb061ac1-0197-478d-8b03-151912557bc0",
+   "path": "https://uploads.postiz.com/4vCA9eIOjT.jpg"
+  },
+  "ig/wh-story-en.jpg": {
+   "id": "2339ebe2-5bb6-49e3-88da-51601ffd1949",
+   "path": "https://uploads.postiz.com/MApBz4pYee.jpg"
+  }
+ },
+ "fb": {
+  "id": "cmx8rwkxh01gpo006y5wqr0kw",
+  "date": "2026-12-04T09:21:00.000Z"
+ },
+ "tg-kh": {
+  "id": "cmx8rwlgf01b5nq077323i6hg",
+  "date": "2026-12-04T09:21:00.000Z"
+ },
+ "tg-en": {
+  "id": "cmx8rwlkf01gro006t1x33j1m",
+  "date": "2026-12-04T09:21:00.000Z"
+ },
+ "tg-ms": {
+  "id": "cmx8rwm1001gso006fle8ioe4",
+  "date": "2026-12-04T09:21:00.000Z"
+ },
+ "tg-ru": {
+  "id": "cmx8rwmje01gto006w0r2kbac",
+  "date": "2026-12-04T09:21:00.000Z"
+ },
+ "tg-es": {
+  "id": "cmx8rwn4u01guo006zsg1zj10",
+  "date": "2026-12-04T09:21:00.000Z"
+ },
+ "ig-story": {
+  "id": "cmx8rwnmj01gvo00646ta1tjm",
+  "date": "2026-12-04T09:21:00.000Z"
+ },
+ "ig-reel": {
+  "id": "cmx8rwnpw01b8nq079qkhwt23",
+  "date": "2026-12-04T09:21:00.000Z"
+ }
+}
