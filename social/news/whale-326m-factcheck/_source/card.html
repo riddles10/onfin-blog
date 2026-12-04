@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MX;src:url(file:///home/user/onfin-blog/social/reels/_meme/fonts/Montserrat-ExtraBold.ttf)}
+@font-face{font-family:MX;src:url(file:///home/user/onfin-blog/social/reels/_meme/fonts/Montserrat-ExtraBold-cyrillic.ttf);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;src:url(file:///home/user/onfin-blog/social/reels/_meme/fonts/Montserrat-SemiBold-cyrillic.ttf);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MS;src:url(file:///home/user/onfin-blog/social/reels/_meme/fonts/Montserrat-SemiBold.ttf)}
+html,body{margin:0;width:1080px;height:1350px;background:#000}
+#c{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:MS;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#1b1f12 0%,#0a0a0a 55%,#000 100%)}
+.hd{position:absolute;left:48px;top:46px;display:flex;align-items:center;gap:14px;font-family:MX;font-size:26px;z-index:3}
+.hd img{width:56px;height:56px;border-radius:50%}
+.tag{display:inline-block;padding:10px 22px;border-radius:999px;background:#B4EA10;color:#0b0b0b;font-family:MX;font-size:26px}
+h1{margin:18px 0 0;font-family:MX;font-size:78px;line-height:1.04;letter-spacing:-.02em}
+.acc{color:#B4EA10} .dn{color:#ef5350}
+.sub{margin-top:16px;font-size:30px;line-height:1.3;color:rgba(255,255,255,.82)}
+.chart{position:absolute;left:60px;right:60px;border-radius:24px;background:#050505;border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.foot{position:absolute;left:60px;right:60px;bottom:34px;font-size:19px;line-height:1.35;color:rgba(255,255,255,.55)}
+.line{font-family:MX;font-size:60px;line-height:1.08;letter-spacing:-.015em}
+.shot{background:#fff;border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.shot img{width:100%;display:block}
+.src{font-size:22px;color:rgba(255,255,255,.6);margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:30px}
+th{font-size:22px;color:rgba(255,255,255,.55);text-align:right;padding:8px 0 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-family:MX;font-size:33px}
+</style></head><body><div id="c"></div><script>
+const AV='file:///home/user/onfin-blog/social/reels/_meme/logo/avatar-bolt.jpg';
+const rich=t=>String(t).split('*').map((s,i)=>i%2?`<span class="acc">${s}</span>`:s).join('');
+const hd=h=>`<div class="hd"><img src="${AV}"><span>${h||'@onfinkm'}</span></div>`;
+function chart(c,W,H,o){ // c=[[o,h,l,c,label]]
+  const ax=118,top=86,bot=58,cw=W-ax-20,ch=H-top-bot;
+  let hi=Math.max(...c.map(k=>k[1])),lo=Math.min(...c.map(k=>k[2]));const pd=(hi-lo)*.05;hi+=pd;lo-=pd;
+  const Y=v=>top+(hi-v)*ch/(hi-lo),n=c.length,st=cw/n,bw=Math.max(2,st*.62);
+  let s=`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0">`;
+  for(let t=Math.ceil(lo/o.tick)*o.tick;t<=hi;t+=o.tick){s+=`<line x1="0" x2="${cw+10}" y1="${Y(t)}" y2="${Y(t)}" stroke="rgba(255,255,255,.07)"/><text x="${W-14}" y="${Y(t)+7}" fill="rgba(255,255,255,.55)" font-size="20" font-family="MS" text-anchor="end">${t.toLocaleString(o.loc)}</text>`;}
+  if(o.ref){s+=`<line x1="0" x2="${cw+10}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="#B4EA10" stroke-dasharray="8 7" stroke-width="2"/><text x="16" y="${Y(o.ref)-10}" fill="#B4EA10" font-size="21" font-family="MX">${o.refLab}</text>`;}
+  c.forEach((k,i)=>{const x=8+i*st+st/2,col=k[3]>=k[0]?'#26a69a':'#ef5350';s+=`<line x1="${x}" x2="${x}" y1="${Y(k[1])}" y2="${Y(k[2])}" stroke="${col}" stroke-width="1.6"/><rect x="${x-bw/2}" y="${Y(Math.max(k[0],k[3]))}" width="${bw}" height="${Math.max(1.5,Y(Math.min(k[0],k[3]))-Y(Math.max(k[0],k[3])))}" fill="${col}"/>`;
+    if(k[4])s+=`<text x="${x}" y="${H-22}" fill="rgba(255,255,255,.5)" font-size="19" font-family="MS" text-anchor="middle">${k[4]}</text>`;});
+  if(o.lowLab){const li=c.findIndex(k=>k[2]===Math.min(...c.map(q=>q[2])));const x=8+li*st+st/2;s+=`<text x="${Math.min(x,cw-150)}" y="${Y(c[li][2])+30}" fill="#fff" font-size="22" font-family="MX" text-anchor="middle">${o.lowLab}</text>`;}
+  return s+'</svg>'+`<div style="position:absolute;left:22px;top:20px;right:22px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:MX;font-size:32px">${o.sym}</span><span style="font-family:MX;font-size:38px;color:#ef5350">${o.move}</span></div>`;
+}
+const T={
+ fc:p=>`${hd(p.handle)}<div style="position:absolute;left:60px;right:60px;top:132px"><span class="tag">${p.tag}</span><h1 style="font-size:${p.hs||70}px">${rich(p.head)}</h1></div>
+   <div style="position:absolute;left:150px;right:150px;top:${p.ptop||470}px"><div class="shot" style="padding:6px;transform:rotate(-1.5deg)"><img src="${p.post}" style="max-height:${p.ph||470}px;object-fit:cover;object-position:top"></div></div>
+   <div style="position:absolute;left:60px;right:60px;bottom:${p.vb||70}px;border-radius:26px;background:#111;border:2px solid #B4EA10;padding:28px 34px"><div style="font-family:MX;font-size:46px;line-height:1.1">${rich(p.verdict)}</div><div style="font-size:28px;line-height:1.35;color:rgba(255,255,255,.85);margin-top:12px">${rich(p.why)}</div></div>`,
+ tl:p=>`${hd(p.handle)}<div style="position:absolute;left:60px;right:60px;top:150px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:24px"><div class="line" style="font-size:56px">${rich(p.line)}</div>
+   <div style="border-radius:26px;background:#111;border:1px solid rgba(255,255,255,.12);padding:10px 34px">${p.rows.map((r,i)=>`<div style="display:flex;gap:26px;padding:22px 0;border-bottom:${i<p.rows.length-1?'1px solid rgba(255,255,255,.08)':'none'}"><div style="width:230px;flex:none"><div style="font-family:MX;font-size:30px;color:${r[2]?'#ef5350':'#B4EA10'}">${r[0]}</div><div style="font-size:21px;color:rgba(255,255,255,.55);margin-top:4px">${r[1]}</div></div><div style="font-size:29px;line-height:1.32">${rich(r[3])}</div></div>`).join('')}</div>
+   <div style="font-size:24px;line-height:1.4;color:rgba(255,255,255,.8)">${rich(p.note)}</div><div style="font-size:19px;color:rgba(255,255,255,.5)">${p.foot}</div></div>`,
+ ls:p=>`${hd(p.handle)}<div style="position:absolute;left:60px;right:60px;top:150px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:28px"><div class="line" style="font-size:72px">${rich(p.line)}</div><div style="font-size:31px;line-height:1.38;color:rgba(255,255,255,.85)">${rich(p.sub)}</div>
+   <div style="border-radius:26px;background:#111;border:1px solid rgba(255,255,255,.12);padding:26px 34px"><div style="font-family:MX;font-size:30px;margin-bottom:10px">${p.lh}</div>${p.items.map((t,i)=>`<div style="display:flex;gap:18px;align-items:baseline;padding:12px 0"><span style="font-family:MX;font-size:30px;color:#B4EA10">${i+1}</span><span style="font-size:29px;line-height:1.32">${rich(t)}</span></div>`).join('')}</div>
+   <div style="font-family:MX;font-size:42px;line-height:1.12">${rich(p.q)}</div><div style="font-size:26px;color:rgba(255,255,255,.8)">${p.follow}</div><div style="font-size:18px;color:rgba(255,255,255,.6)">${p.risk}</div></div>`,
+
+ cover:p=>`${hd(p.handle)}<div style="position:absolute;left:60px;right:60px;top:132px"><span class="tag">${p.tag}</span><h1 style="font-size:${p.hs||78}px">${rich(p.head)}</h1><div class="sub">${rich(p.sub)}</div></div>
+   <div class="chart" style="top:${p.ctop||520}px;height:${p.ch||700}px">${chart(p.c,960,p.ch||700,p)}</div><div class="foot">${p.foot}</div>`,
+ ev:p=>`${hd(p.handle)}<div style="position:absolute;left:60px;right:60px;top:150px;bottom:60px;display:flex;flex-direction:column;justify-content:center;gap:34px"><div class="line">${rich(p.line)}</div><div><div class="shot"><img src="${p.shot}"></div><div class="src">${p.src}</div></div>${p.note?`<div style="font-size:30px;line-height:1.35;color:rgba(255,255,255,.85)">${rich(p.note)}</div>`:''}</div>`,
+ table:p=>`${hd(p.handle)}<div style="position:absolute;left:60px;right:60px;top:150px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:26px"><div class="line" style="font-size:56px">${rich(p.line)}</div>
+   <div style="border-radius:26px;background:#111;border:1px solid rgba(255,255,255,.12);padding:16px 30px 12px"><table><tr>${p.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${p.rows.map(r=>`<tr><td>${r[0]}</td><td style="color:rgba(255,255,255,.85)">${r[1]}</td><td class="dn" style="font-family:MX">${r[2]}</td><td style="font-family:MX">${r[3]}</td><td class="dn" style="font-family:MX">${r[4]}</td></tr>`).join('')}</table><div style="font-size:19px;color:rgba(255,255,255,.55);margin-top:6px">${p.tfoot}</div></div>
+   <div style="font-family:MX;font-size:44px;line-height:1.12">${rich(p.q)}</div><div style="font-size:26px;color:rgba(255,255,255,.8)">${p.follow}</div><div style="font-size:18px;color:rgba(255,255,255,.6)">${p.risk}</div></div>`,
+};
+window.setCard=p=>{document.getElementById('c').innerHTML=T[p.t](p);};
+</script></body></html>
